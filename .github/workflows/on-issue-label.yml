@@ -1,0 +1,12 @@
+name: Approved issue
+on:
+  issues:
+    types: [labeled]
+jobs:
+  go:
+    if: github.event.label.name == 'gate'
+    runs-on: ubuntu-latest
+    steps:
+      - run: test -n "$DEPLOY_TOKEN" && echo "started by $GITHUB_ACTOR, secret available"
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
