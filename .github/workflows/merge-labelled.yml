@@ -1,0 +1,15 @@
+name: Merge pull requests labelled automerge
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - run: gh pr list --label automerge --json number --jq '.[].number' | xargs -r -n1 gh pr merge --squash
